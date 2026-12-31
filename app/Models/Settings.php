@@ -37,15 +37,11 @@ class Settings extends Model
     }
 
     /**
-     * Set the value attribute - encode arrays to JSON, store strings as-is
+     * Store every value as JSON: the column is JSON, and MariaDB rejects a plain string there.
      */
     public function setValueAttribute($value)
     {
-        if (is_array($value)) {
-            $this->attributes['value'] = json_encode($value, JSON_UNESCAPED_UNICODE);
-        } else {
-            $this->attributes['value'] = $value;
-        }
+        $this->attributes['value'] = json_encode($value, JSON_UNESCAPED_UNICODE);
     }
 
     public static function get(string $key, mixed $default = null): mixed

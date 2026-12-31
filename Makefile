@@ -1,16 +1,14 @@
 .PHONY: up down build restart shell shell-root logs migrate seed fresh test install dev
 
 install:
-	cp -n .env.example .env
+	cp -n .env.example .env || true
 	docker compose up -d --build
 	docker compose exec app composer install
-	npm install
+	npm ci
+	npm run build
 	docker compose exec app php artisan key:generate
 	docker compose exec app php artisan storage:link
 	docker compose exec app php artisan project:init
-	docker compose exec app php artisan project:update
-	docker compose exec app php artisan project:cache
-	docker compose exec app php artisan optimize:clear
 	@echo ""
 	@echo "✅ Finished! Open: http://localhost/admin"
 

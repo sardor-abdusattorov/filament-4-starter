@@ -40,7 +40,8 @@ final class Recache extends Command
         $this->info('Clearing translator cache...');
         clear_translator_cache();
 
-        $this->call('optimize');
+        // The language prefix of the public pages is resolved on every request, so their routes cannot be cached.
+        $this->call('optimize', ['--except' => 'routes']);
         $this->call('filament:optimize');
     }
 }

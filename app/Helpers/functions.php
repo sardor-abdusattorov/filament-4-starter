@@ -11,7 +11,6 @@ if (! function_exists('settings')) {
      *
      * @param  string  $key  Setting key (e.g., 'seo.title', 'metrics.yandex')
      * @param  mixed  $default  Default value if not found
-     * @return mixed
      */
     function settings(string $key, mixed $default = null): mixed
     {
@@ -49,7 +48,6 @@ if (! function_exists('site_setting')) {
      *
      * @param  string  $key  Setting key
      * @param  mixed  $default  Default value
-     * @return mixed
      */
     function site_setting(string $key, mixed $default = null): mixed
     {
@@ -106,25 +104,20 @@ if (! function_exists('translator')) {
             return $category;
         }
 
-        $cacheKey = "translator.{$category}.{$key}";
-        $row = Cache::remember($cacheKey, 3600, function () use ($category, $key) {
-            return SiteTranslation::where('category', $category)
-                ->where('key', $key)
-                ->where('is_published', true)
-                ->first();
-        });
+        $translations = Cache::remember("translator.{$category}.{$key}", 3600, fn (): ?array => SiteTranslation::query()
+            ->where('category', $category)
+            ->where('key', $key)
+            ->where('is_published', true)
+            ->first()
+            ?->getTranslations('value'));
 
-        if (! $row) {
+        if (blank($translations)) {
             return $key;
         }
 
-        $value = $row->value;
-
-        if (is_array($value) && isset($value[$locale])) {
-            $value = $value[$locale];
-        } elseif (is_array($value)) {
-            $value = reset($value);
-        }
+        $value = $translations[$locale]
+            ?? $translations[config('app.fallback_locale')]
+            ?? reset($translations);
 
         if (is_array($replace)) {
             foreach ($replace as $k => $v) {
