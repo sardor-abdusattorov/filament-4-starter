@@ -14,57 +14,57 @@ class SiteSettingsPolicy
     
     public function viewAny(AuthUser $authUser): bool
     {
-        return $authUser->can('view_any_site_settings');
+        return $authUser->can('ViewAny:SiteSettings');
     }
 
     public function view(AuthUser $authUser, SiteSettings $siteSettings): bool
     {
-        return $authUser->can('view_site_settings');
+        return $authUser->can('View:SiteSettings');
     }
 
     public function create(AuthUser $authUser): bool
     {
-        return $authUser->can('create_site_settings');
+        return $authUser->can('Create:SiteSettings');
     }
 
     public function update(AuthUser $authUser, SiteSettings $siteSettings): bool
     {
-        return $authUser->can('update_site_settings');
+        return $authUser->can('Update:SiteSettings');
     }
 
     public function delete(AuthUser $authUser, SiteSettings $siteSettings): bool
     {
-        return $authUser->can('delete_site_settings');
+        return $authUser->can('Delete:SiteSettings');
     }
 
     public function restore(AuthUser $authUser, SiteSettings $siteSettings): bool
     {
-        return $authUser->can('restore_site_settings');
+        return $authUser->can('Restore:SiteSettings');
     }
 
     public function forceDelete(AuthUser $authUser, SiteSettings $siteSettings): bool
     {
-        return $authUser->can('force_delete_site_settings');
+        return $authUser->can('ForceDelete:SiteSettings');
     }
 
     public function forceDeleteAny(AuthUser $authUser): bool
     {
-        return $authUser->can('force_delete_any_site_settings');
+        return $authUser->can('ForceDeleteAny:SiteSettings');
     }
 
     public function restoreAny(AuthUser $authUser): bool
     {
-        return $authUser->can('restore_any_site_settings');
+        return $authUser->can('RestoreAny:SiteSettings');
     }
 
     public function replicate(AuthUser $authUser, SiteSettings $siteSettings): bool
     {
-        return $authUser->can('replicate_site_settings');
+        return $authUser->can('Replicate:SiteSettings');
     }
 
     public function reorder(AuthUser $authUser): bool
     {
-        return $authUser->can('reorder_site_settings');
+        return $authUser->can('Reorder:SiteSettings');
     }
 
 }

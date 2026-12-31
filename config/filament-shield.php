@@ -99,8 +99,8 @@ return [
     */
 
     'permissions' => [
-        'separator' => '_',
-        'case' => 'snake',
+        'separator' => ':',
+        'case' => 'pascal',
         'generate' => true,
     ],
 
@@ -130,6 +130,7 @@ return [
             'forceDeleteAny',
             'restoreAny',
             'reorder',
+            'viewSensitiveData',
         ],
     ],
 
@@ -163,6 +164,9 @@ return [
     'resources' => [
         'subject' => 'model',
         'manage' => [
+            \App\Filament\Resources\Activities\ActivityResource::class => [
+                'viewSensitiveData',
+            ],
             \BezhanSalleh\FilamentShield\Resources\Roles\RoleResource::class => [
                 'viewAny',
                 'view',

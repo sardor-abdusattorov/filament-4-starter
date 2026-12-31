@@ -14,57 +14,57 @@ class SiteTranslationPolicy
     
     public function viewAny(AuthUser $authUser): bool
     {
-        return $authUser->can('view_any_site_translation');
+        return $authUser->can('ViewAny:SiteTranslation');
     }
 
     public function view(AuthUser $authUser, SiteTranslation $siteTranslation): bool
     {
-        return $authUser->can('view_site_translation');
+        return $authUser->can('View:SiteTranslation');
     }
 
     public function create(AuthUser $authUser): bool
     {
-        return $authUser->can('create_site_translation');
+        return $authUser->can('Create:SiteTranslation');
     }
 
     public function update(AuthUser $authUser, SiteTranslation $siteTranslation): bool
     {
-        return $authUser->can('update_site_translation');
+        return $authUser->can('Update:SiteTranslation');
     }
 
     public function delete(AuthUser $authUser, SiteTranslation $siteTranslation): bool
     {
-        return $authUser->can('delete_site_translation');
+        return $authUser->can('Delete:SiteTranslation');
     }
 
     public function restore(AuthUser $authUser, SiteTranslation $siteTranslation): bool
     {
-        return $authUser->can('restore_site_translation');
+        return $authUser->can('Restore:SiteTranslation');
     }
 
     public function forceDelete(AuthUser $authUser, SiteTranslation $siteTranslation): bool
     {
-        return $authUser->can('force_delete_site_translation');
+        return $authUser->can('ForceDelete:SiteTranslation');
     }
 
     public function forceDeleteAny(AuthUser $authUser): bool
     {
-        return $authUser->can('force_delete_any_site_translation');
+        return $authUser->can('ForceDeleteAny:SiteTranslation');
     }
 
     public function restoreAny(AuthUser $authUser): bool
     {
-        return $authUser->can('restore_any_site_translation');
+        return $authUser->can('RestoreAny:SiteTranslation');
     }
 
     public function replicate(AuthUser $authUser, SiteTranslation $siteTranslation): bool
     {
-        return $authUser->can('replicate_site_translation');
+        return $authUser->can('Replicate:SiteTranslation');
     }
 
     public function reorder(AuthUser $authUser): bool
     {
-        return $authUser->can('reorder_site_translation');
+        return $authUser->can('Reorder:SiteTranslation');
     }
 
 }
